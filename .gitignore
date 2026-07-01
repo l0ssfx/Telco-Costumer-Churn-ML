@@ -1,3 +1,35 @@
+# Data files
 *.csv
+
+# Temporary / Lock files
 *.odt
 *.tmp
+~$*
+~WRL*
+
+# Python Virtual Environments
+.venv/
+.venv_old/
+venv/
+env/
+
+# IDE / Editors
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# Python artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Jupyter notebooks checkpoints
+.ipynb_checkpoints/
