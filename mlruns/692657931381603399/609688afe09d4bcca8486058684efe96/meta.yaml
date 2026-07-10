@@ -1,0 +1,15 @@
+artifact_uri: file:///C:/Users/50053532/OneDrive - CDS/Desktop/Telco_Costumer_Churn/mlruns/692657931381603399/609688afe09d4bcca8486058684efe96/artifacts
+end_time: 1783436041506
+entry_point_name: ''
+experiment_id: '692657931381603399'
+lifecycle_stage: active
+run_id: 609688afe09d4bcca8486058684efe96
+run_name: worried-dove-970
+run_uuid: 609688afe09d4bcca8486058684efe96
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1783436036618
+status: 3
+tags: []
+user_id: '50053532'

@@ -1,0 +1,15 @@
+artifact_uri: file:///C:/Users/50053532/OneDrive - CDS/Desktop/Telco_Costumer_Churn/mlruns/692657931381603399/0130819dff02468caba504dbe204db87/artifacts
+end_time: 1783586444346
+entry_point_name: ''
+experiment_id: '692657931381603399'
+lifecycle_stage: active
+run_id: 0130819dff02468caba504dbe204db87
+run_name: classy-carp-751
+run_uuid: 0130819dff02468caba504dbe204db87
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1783586434100
+status: 3
+tags: []
+user_id: '50053532'

@@ -1,0 +1,6 @@
+artifact_location: file:///C:/Users/50053532/OneDrive - CDS/Desktop/Telco_Costumer_Churn/mlruns/692657931381603399
+creation_time: 1783436036604
+experiment_id: '692657931381603399'
+last_update_time: 1783436036604
+lifecycle_stage: active
+name: Telco Churn - XGBoost
