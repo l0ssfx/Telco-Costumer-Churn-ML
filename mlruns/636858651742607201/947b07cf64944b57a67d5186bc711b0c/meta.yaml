@@ -1,0 +1,15 @@
+artifact_uri: file:///C:/Users/50053532/OneDrive%20-%20CDS/Desktop/Telco_Costumer_Churn/mlruns/636858651742607201/947b07cf64944b57a67d5186bc711b0c/artifacts
+end_time: 1785138859853
+entry_point_name: ''
+experiment_id: '636858651742607201'
+lifecycle_stage: active
+run_id: 947b07cf64944b57a67d5186bc711b0c
+run_name: rumbling-midge-796
+run_uuid: 947b07cf64944b57a67d5186bc711b0c
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1785138853703
+status: 3
+tags: []
+user_id: '50053532'

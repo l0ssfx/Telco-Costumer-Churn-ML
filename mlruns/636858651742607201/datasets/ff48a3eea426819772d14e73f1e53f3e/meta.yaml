@@ -1,0 +1,33 @@
+digest: ddf1a117
+name: dataset
+profile: '{"num_rows": 5634, "num_elements": 174654}'
+schema: '{"mlflow_colspec": [{"type": "integer", "name": "gender", "required": true},
+  {"type": "integer", "name": "SeniorCitizen", "required": true}, {"type": "integer",
+  "name": "Partner", "required": true}, {"type": "integer", "name": "Dependents",
+  "required": true}, {"type": "long", "name": "tenure", "required": true}, {"type":
+  "integer", "name": "PhoneService", "required": true}, {"type": "integer", "name":
+  "PaperlessBilling", "required": true}, {"type": "double", "name": "MonthlyCharges",
+  "required": true}, {"type": "double", "name": "TotalCharges", "required": true},
+  {"type": "long", "name": "Churn", "required": true}, {"type": "integer", "name":
+  "MultipleLines_No phone service", "required": true}, {"type": "integer", "name":
+  "MultipleLines_Yes", "required": true}, {"type": "integer", "name": "InternetService_Fiber
+  optic", "required": true}, {"type": "integer", "name": "InternetService_No", "required":
+  true}, {"type": "integer", "name": "OnlineSecurity_No internet service", "required":
+  true}, {"type": "integer", "name": "OnlineSecurity_Yes", "required": true}, {"type":
+  "integer", "name": "OnlineBackup_No internet service", "required": true}, {"type":
+  "integer", "name": "OnlineBackup_Yes", "required": true}, {"type": "integer", "name":
+  "DeviceProtection_No internet service", "required": true}, {"type": "integer", "name":
+  "DeviceProtection_Yes", "required": true}, {"type": "integer", "name": "TechSupport_No
+  internet service", "required": true}, {"type": "integer", "name": "TechSupport_Yes",
+  "required": true}, {"type": "integer", "name": "StreamingTV_No internet service",
+  "required": true}, {"type": "integer", "name": "StreamingTV_Yes", "required": true},
+  {"type": "integer", "name": "StreamingMovies_No internet service", "required": true},
+  {"type": "integer", "name": "StreamingMovies_Yes", "required": true}, {"type": "integer",
+  "name": "Contract_One year", "required": true}, {"type": "integer", "name": "Contract_Two
+  year", "required": true}, {"type": "integer", "name": "PaymentMethod_Credit card
+  (automatic)", "required": true}, {"type": "integer", "name": "PaymentMethod_Electronic
+  check", "required": true}, {"type": "integer", "name": "PaymentMethod_Mailed check",
+  "required": true}]}'
+source: '{"tags": {"mlflow.user": "50053532", "mlflow.source.name": "scripts/test_pipeline_p2_modelling.py",
+  "mlflow.source.type": "LOCAL", "mlflow.source.git.commit": "d1722272f91613b2c65d218cff723da37587a91b"}}'
+source_type: code

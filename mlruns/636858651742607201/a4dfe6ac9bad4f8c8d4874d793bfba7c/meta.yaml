@@ -1,0 +1,15 @@
+artifact_uri: file:///C:/Users/50053532/OneDrive%20-%20CDS/Desktop/Telco_Costumer_Churn/mlruns/636858651742607201/a4dfe6ac9bad4f8c8d4874d793bfba7c/artifacts
+end_time: 1785135958529
+entry_point_name: ''
+experiment_id: '636858651742607201'
+lifecycle_stage: active
+run_id: a4dfe6ac9bad4f8c8d4874d793bfba7c
+run_name: secretive-mule-466
+run_uuid: a4dfe6ac9bad4f8c8d4874d793bfba7c
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1785135948688
+status: 3
+tags: []
+user_id: '50053532'

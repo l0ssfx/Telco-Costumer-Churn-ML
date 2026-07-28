@@ -12,7 +12,8 @@ def load_data(file_path: str) -> pd.DataFrame:
     return:
      loaded dataset : pd.dataFrame
     '''
-    if not os.path.exist(file_path):
-        raise FileNotFoundError("Sorry file not found: {file_path}")
+    if not os.path.exists(file_path):
+        raise FileNotFoundError(f"Sorry file not found: {file_path}")
 
     return pd.read_csv(file_path)
+    

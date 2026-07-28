@@ -1,0 +1,15 @@
+artifact_uri: file:///C:/Users/50053532/OneDrive%20-%20CDS/Desktop/Telco_Costumer_Churn/mlruns/636858651742607201/e81dfa2588564e9eb14a8989cfee4655/artifacts
+end_time: 1785136579524
+entry_point_name: ''
+experiment_id: '636858651742607201'
+lifecycle_stage: active
+run_id: e81dfa2588564e9eb14a8989cfee4655
+run_name: sedate-zebra-771
+run_uuid: e81dfa2588564e9eb14a8989cfee4655
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1785136570753
+status: 3
+tags: []
+user_id: '50053532'

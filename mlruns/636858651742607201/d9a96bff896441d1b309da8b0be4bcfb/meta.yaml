@@ -1,0 +1,15 @@
+artifact_uri: file:///C:/Users/50053532/OneDrive%20-%20CDS/Desktop/Telco_Costumer_Churn/mlruns/636858651742607201/d9a96bff896441d1b309da8b0be4bcfb/artifacts
+end_time: 1785138901331
+entry_point_name: ''
+experiment_id: '636858651742607201'
+lifecycle_stage: active
+run_id: d9a96bff896441d1b309da8b0be4bcfb
+run_name: persistent-ram-993
+run_uuid: d9a96bff896441d1b309da8b0be4bcfb
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1785138895544
+status: 3
+tags: []
+user_id: '50053532'

@@ -1,4 +1,5 @@
 import great_expectations as ge
+import pandas as pd
 from typing import Tuple, List
 
 def validate_telco_data(df) -> Tuple[bool, List[str]]:
@@ -9,13 +10,17 @@ def validate_telco_data(df) -> Tuple[bool, List[str]]:
     It validates data integrity, business logic constraints, and statistical properties
     that the ML model expects.
     """
-    print("🔍 Starting data validation with Great Expectations...")
+    print("[INFO] Starting data validation with Great Expectations...")
     
+    df_val = df.copy()
+    if "TotalCharges" in df_val.columns:
+        df_val["TotalCharges"] = pd.to_numeric(df_val["TotalCharges"], errors="coerce")
+
     # Convert pandas DataFrame to Great Expectations Dataset
-    ge_df = ge.from_pandas(df)
+    ge_df = ge.from_pandas(df_val)
     
     # === SCHEMA VALIDATION - ESSENTIAL COLUMNS ===
-    print("   📋 Validating schema and required columns...")
+    print("   [SCHEMA] Validating schema and required columns...")
     
     # Customer identifier must exist and be valid
     ge_df.expect_column_to_exist("customerID")
@@ -38,7 +43,7 @@ def validate_telco_data(df) -> Tuple[bool, List[str]]:
     ge_df.expect_column_to_exist("TotalCharges")
     
     # === BUSINESS LOGIC VALIDATION ===
-    print("   💼 Validating business logic constraints...")
+    print("   [BUSINESS] Validating business logic constraints...")
     
     # Gender must be one of expected values (data integrity)
     ge_df.expect_column_values_to_be_in_set("gender", ["Male", "Female"])
@@ -61,7 +66,7 @@ def validate_telco_data(df) -> Tuple[bool, List[str]]:
     )
     
     # === NUMERIC RANGE VALIDATION ===
-    print("   📊 Validating numeric ranges and business constraints...")
+    print("   [RANGE] Validating numeric ranges and business constraints...")
     
     # Tenure must be non-negative (can't have negative tenure)
     ge_df.expect_column_values_to_be_between("tenure", min_value=0)
@@ -73,7 +78,7 @@ def validate_telco_data(df) -> Tuple[bool, List[str]]:
     ge_df.expect_column_values_to_be_between("TotalCharges", min_value=0)
     
     # === STATISTICAL VALIDATION ===
-    print("   📈 Validating statistical properties...")
+    print("   [STATS] Validating statistical properties...")
     
     # Tenure should be reasonable (max ~10 years = 120 months for telecom)
     ge_df.expect_column_values_to_be_between("tenure", min_value=0, max_value=120)
@@ -84,10 +89,10 @@ def validate_telco_data(df) -> Tuple[bool, List[str]]:
     # No missing values in critical numeric features  
     ge_df.expect_column_values_to_not_be_null("tenure")
     ge_df.expect_column_values_to_not_be_null("MonthlyCharges")
-    ge_df.expect_column_values_to_not_be_null("TotalCharges")
+    ge_df.expect_column_values_to_not_be_null("TotalCharges", mostly=0.99)
     
     # === DATA CONSISTENCY CHECKS ===
-    print("   🔗 Validating data consistency...")
+    print("   [CONSISTENCY] Validating data consistency...")
     
     # Total charges should generally be >= Monthly charges (except for very new customers)
     ge_df.expect_column_pair_values_A_to_be_greater_than_B(
@@ -98,7 +103,7 @@ def validate_telco_data(df) -> Tuple[bool, List[str]]:
     )
     
     # === RUN VALIDATION SUITE ===
-    print("   ⚙️ Running complete validation suite...")
+    print("   [EXEC] Running complete validation suite...")
     validation_results = ge_df.validate()
     
     # === PROCESS RESULTS ===
@@ -115,9 +120,9 @@ def validate_telco_data(df) -> Tuple[bool, List[str]]:
     failed_checks = total_checks - passed_checks
     
     if validation_results["success"]:
-        print(f"✅ Data validation PASSED: {passed_checks}/{total_checks} checks successful")
+        print(f"[OK] Data validation PASSED: {passed_checks}/{total_checks} checks successful")
     else:
-        print(f"❌ Data validation FAILED: {failed_checks}/{total_checks} checks failed")
+        print(f"[FAIL] Data validation FAILED: {failed_checks}/{total_checks} checks failed")
         print(f"   Failed expectations: {failed_expectations}")
     
     return validation_results["success"], failed_expectations

@@ -48,7 +48,7 @@ def build_features(df: pd.DataFrame, target_col: str = "Churn") -> pd.DataFrame:
     
     # 2 STEP : split Categorical by Cardinality
     # binary encoding or one-hot encoding if > 2
-    binary_cols = [c for c in obj_cols if df[c].dropna().nunique == 2]
+    binary_cols = [c for c in obj_cols if df[c].dropna().nunique() == 2]
     multi_cols = [c for c in obj_cols if df[c].dropna().nunique() > 2]
 
     print(f"Binary features: {len(binary_cols)} | Multi-category features: {len(multi_cols)}")
@@ -61,14 +61,14 @@ def build_features(df: pd.DataFrame, target_col: str = "Churn") -> pd.DataFrame:
     
     # 3 STEP : binary encoding 
     for c in binary_cols:
-        original_dtype = df[c].dtyp
-        df[c] = map_binary_series(df[c].astype(str))
-        print(f"{c}: {original_dtype} → binary (0/1)")
+        original_dtype = df[c].dtype
+        df[c] = map_binary_series(df[c])
+        print(f"{c}: {original_dtype} -> binary (0/1)")
 
     # 4 STEP : convert booleans
     bool_cols = df.select_dtypes(include="bool").columns.tolist()
     if bool_cols:
-        df[bool_cols] = df[bool_cols].astype("Int64")
+        df[bool_cols] = df[bool_cols].astype(int)
         print(f"Booleans to Int: {bool_cols}")
 
     # 5 STEP : One-hot encoding for multi-cathegorical
@@ -76,16 +76,14 @@ def build_features(df: pd.DataFrame, target_col: str = "Churn") -> pd.DataFrame:
         print(f"Applying one-hot encoding to {len(multi_cols)} multi-category columns...")
         original_shape = df.shape
 
-        df = pd.get_dummies(df, columns=multi_cols, drop_first=True)
+        df = pd.get_dummies(df, columns=multi_cols, drop_first=True, dtype=int)
 
         new_feature = df.shape[1] - original_shape[1] + len(multi_cols)
         print(f"Generated {new_feature} new feature from {len(multi_cols)} categorical columns")
 
-
-
     # 6 STEP : datatype cleanup
     for c in binary_cols:
-        if pd.api.types.is_integer_dtype(df[c]):
+        if c in df.columns:
             df[c] = df[c].fillna(0).astype(int)
 
     print(f"Feature engineering complete: {df.shape[1]} final features")

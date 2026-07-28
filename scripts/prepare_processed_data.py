@@ -2,7 +2,8 @@ import os, sys
 import pandas as pd
 
 # make src importable
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "src")))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from data.preprocess import preprocess_data
 from features.build_features import build_features
@@ -31,6 +32,4 @@ df_processed = build_features(df, target_col="Churn")
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 df_processed.to_csv(OUT, index=False)
 print(f"Processed dataset saved to {OUT} | Shape: {df_processed.shape}")
-
-    
 

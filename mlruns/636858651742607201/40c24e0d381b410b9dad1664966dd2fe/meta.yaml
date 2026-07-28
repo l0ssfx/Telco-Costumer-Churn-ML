@@ -1,0 +1,15 @@
+artifact_uri: file:///C:/Users/50053532/OneDrive%20-%20CDS/Desktop/Telco_Costumer_Churn/mlruns/636858651742607201/40c24e0d381b410b9dad1664966dd2fe/artifacts
+end_time: 1785136951788
+entry_point_name: ''
+experiment_id: '636858651742607201'
+lifecycle_stage: active
+run_id: 40c24e0d381b410b9dad1664966dd2fe
+run_name: useful-midge-28
+run_uuid: 40c24e0d381b410b9dad1664966dd2fe
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1785136945872
+status: 3
+tags: []
+user_id: '50053532'
