@@ -58,11 +58,23 @@ except Exception as e:
 # CRITICAL: Load the exact feature column order used during training
 # This ensures the model receives features in the expected order
 
+import json
+
 try:
-    feature_file = os.path.join(MODEL_DIR, "feature_column.txt")
-    with open(feature_file) as f:
-        FEATURE_COLS = [ln.strip() for ln in f if ln.strip()]
-    print(f"✅ Loaded {len(FEATURE_COLS)} feature columns from training")
+    feature_file_txt = os.path.join(MODEL_DIR, "feature_columns.txt")
+    feature_file_json = os.path.join(os.path.dirname(__file__), "..", "..", "artifacts", "feature_columns.json")
+    if os.path.exists(feature_file_txt):
+        with open(feature_file_txt) as f:
+            FEATURE_COLS = [ln.strip() for ln in f if ln.strip()]
+    elif os.path.exists(feature_file_json):
+        with open(feature_file_json) as f:
+            FEATURE_COLS = json.load(f)
+    elif os.path.exists("artifacts/feature_columns.json"):
+        with open("artifacts/feature_columns.json") as f:
+            FEATURE_COLS = json.load(f)
+    else:
+        raise FileNotFoundError(f"Feature columns file not found in {feature_file_txt} or {feature_file_json}")
+    print(f"[OK] Loaded {len(FEATURE_COLS)} feature columns from training")
 except Exception as e:
     raise Exception(f"Failed to load feature columns: {e}")
 

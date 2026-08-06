@@ -13,6 +13,9 @@
 venv/
 env/
 
+# OS cruft
+.DS_Store
+
 # IDE / Editors
 .vscode/
 .idea/
@@ -22,8 +25,9 @@ env/
 *.sln
 *.swp
 
-# Python artifacts
+# Python cache & artifacts
 __pycache__/
+*.py[cod]
 *.pyc
 *.pyo
 *.pyd
@@ -33,3 +37,13 @@ htmlcov/
 
 # Jupyter notebooks checkpoints
 .ipynb_checkpoints/
+
+# Big artifacts we don't want in git
+mlruns/
+artifacts/
+data/raw/
+data/processed/
+
+# BUT keep our bundled serving model in the repo
+!src/serving/model/
+!src/serving/model/**
